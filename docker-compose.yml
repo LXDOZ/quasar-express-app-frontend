@@ -17,8 +17,11 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
     environment:
       PORT: "3000"
+      HOST: "0.0.0.0"
     volumes:
       - backend-logs:/app/logs
     networks:
